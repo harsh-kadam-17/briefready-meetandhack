@@ -72,10 +72,10 @@ export function ClientQuestionsPanel({
           </div>
           <div>
             <h2 className="font-display text-base font-bold leading-tight">
-              Client Questions
+              Questions to Ask Client
             </h2>
             <p className="text-[11px] text-emerald-100/90">
-              Ordered High → Medium → Low
+              Most important first (High → Low)
             </p>
           </div>
         </div>

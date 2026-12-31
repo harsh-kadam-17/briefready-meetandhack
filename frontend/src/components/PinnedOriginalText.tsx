@@ -93,17 +93,17 @@ export function PinnedOriginalText({
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-navy">
               <Pin className="w-3.5 h-3.5 text-emerald-600" />
-              Pinned Original Text
+              Client&apos;s Message
             </span>
             {showHighlights && (
               <div className="hidden sm:flex items-center gap-3 text-[11px] text-slate-500">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded bg-emerald-200 border border-emerald-400" />
-                  Confirmed
+                  Clear fact
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded bg-amber-200 border border-amber-400" />
-                  Unclear
+                  Needs clarity
                 </span>
               </div>
             )}

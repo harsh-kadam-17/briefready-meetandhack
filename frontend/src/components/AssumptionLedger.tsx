@@ -35,26 +35,30 @@ export function AssumptionLedger({
 
   return (
     <section
+      id="section-ledger"
       aria-label="Assumption Ledger — Excluded from Brief"
-      className="editorial-card anim-stagger-4 rounded-3xl border-2 border-[#E9BE82] overflow-hidden"
+      className="editorial-card anim-stagger-4 rounded-2xl border-2 border-[#E9BE82] overflow-hidden"
     >
       {/* Warm Lighthouse-Amber Header */}
       <div className="px-5 sm:px-6 py-4 bg-gradient-to-r from-[#FBE9CE] via-[#FFF4E3] to-[#FCEEE5] border-b border-[#EBD1AA] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#C26D1F] text-white flex items-center justify-center shadow-sm shrink-0 mt-0.5">
-            <AlertTriangle className="w-5 h-5" />
+          <div className="w-9 h-9 rounded-xl bg-[#C26D1F] text-white flex items-center justify-center shadow-sm shrink-0 mt-0.5">
+            <AlertTriangle className="w-4 h-4" />
           </div>
           <div>
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9A5518] mb-0.5">
+              Step 2 of 3 · Assumption Ledger
+            </p>
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="font-display text-lg font-bold tracking-tight text-navy">
-                Assumption Ledger
+                Guesses we blocked
               </h2>
-              <span className="rounded-full bg-white/90 border border-amber-300 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
+              <span className="rounded-full bg-white/90 border border-amber-300 px-2.5 py-0.5 text-[10px] font-bold text-amber-900">
                 Excluded from Brief
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-amber-950/80 mt-0.5">
-              Silent guesses BriefReady refused to insert. Click <strong>Challenge</strong> to move an item into Missing and inject its question below.
+            <p className="text-xs text-amber-950/80 mt-0.5">
+              Instead of silently guessing these, we kept them out. Click <strong>Challenge</strong> to move one to Missing and add its question below.
             </p>
           </div>
         </div>

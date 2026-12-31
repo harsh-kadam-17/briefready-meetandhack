@@ -324,7 +324,55 @@ export default function App() {
             />
 
             {/* Main 3+1 Triage & Brief Workspace */}
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-8">
+              {/* At-a-glance clickable summary strip so nothing feels overwhelming */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {[
+                  {
+                    label: 'Confirmed',
+                    sub: 'Clear facts',
+                    value: result.confirmed.length,
+                    color: 'text-[#0D7A5F] border-[#0D7A5F]/20 bg-[#F0FAF5]',
+                    href: '#section-triage',
+                  },
+                  {
+                    label: 'Unclear',
+                    sub: 'Vague words',
+                    value: result.unclear.length,
+                    color: 'text-[#C26D1F] border-[#C26D1F]/25 bg-[#FFF8EC]',
+                    href: '#section-triage',
+                  },
+                  {
+                    label: 'Missing',
+                    sub: 'Not mentioned',
+                    value: result.missing.length,
+                    color: 'text-[#B83232] border-[#B83232]/20 bg-[#FEF2F2]',
+                    href: '#section-triage',
+                  },
+                  {
+                    label: 'Blocked',
+                    sub: 'Guesses stopped',
+                    value: result.assumptions.filter((a) => !a.challenged).length,
+                    color: 'text-[#13203A] border-[#E9BE82] bg-[#FFF4E3]',
+                    href: '#section-ledger',
+                  },
+                ].map((stat) => (
+                  <a
+                    key={stat.label}
+                    href={stat.href}
+                    className={`rounded-2xl border px-4 py-3 flex items-center justify-between gap-2 hover:-translate-y-0.5 transition-transform shadow-sm ${stat.color}`}
+                  >
+                    <div>
+                      <div className="text-xs font-bold">{stat.label}</div>
+                      <div className="text-[11px] opacity-75">{stat.sub}</div>
+                    </div>
+                    <span className="font-display text-2xl font-extrabold tabular-nums">
+                      {stat.value}
+                    </span>
+                  </a>
+                ))}
+              </div>
+
               {/* 3 Triage Columns */}
               <TriageColumns
                 confirmed={result.confirmed}
@@ -343,24 +391,35 @@ export default function App() {
               />
 
               {/* Editable Draft Brief + Prioritised Client Questions */}
-              <section
-                aria-label="Editable draft brief and client questions"
-                className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start"
-              >
-                <div className="xl:col-span-7">
-                  <DraftBriefPanel
-                    brief={result.brief}
-                    onUpdateBrief={handleUpdateBrief}
-                    onCopyBrief={() => void handleCopyBrief()}
-                    onCopyChecklist={() => void handleCopyChecklist()}
-                  />
+              <section id="section-brief" aria-label="Step 3 — Your Draft Brief and Client Questions">
+                <div className="mb-4">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0D7A5F] mb-0.5">
+                    Step 3 of 3
+                  </p>
+                  <h2 className="font-display text-lg sm:text-xl font-bold tracking-tight text-navy">
+                    Edit &amp; send to your client
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-600">
+                    Customize the brief and question list, then use the Copy buttons.
+                  </p>
                 </div>
-                <div className="xl:col-span-5">
-                  <ClientQuestionsPanel
-                    questions={result.questions}
-                    onUpdateQuestions={handleUpdateQuestions}
-                    onCopyQuestions={() => void handleCopyQuestions()}
-                  />
+
+                <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+                  <div className="xl:col-span-7">
+                    <DraftBriefPanel
+                      brief={result.brief}
+                      onUpdateBrief={handleUpdateBrief}
+                      onCopyBrief={() => void handleCopyBrief()}
+                      onCopyChecklist={() => void handleCopyChecklist()}
+                    />
+                  </div>
+                  <div className="xl:col-span-5">
+                    <ClientQuestionsPanel
+                      questions={result.questions}
+                      onUpdateQuestions={handleUpdateQuestions}
+                      onCopyQuestions={() => void handleCopyQuestions()}
+                    />
+                  </div>
                 </div>
               </section>
             </div>

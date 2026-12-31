@@ -77,10 +77,10 @@ export function DraftBriefPanel({
           </div>
           <div>
             <h2 className="font-display text-base font-bold leading-tight">
-              Editable Draft Brief
+              Your Draft Brief
             </h2>
             <p className="text-[11px] text-slate-300">
-              Click any field to edit · confirmed details only
+              Edit anything below, then copy to share
             </p>
           </div>
         </div>
