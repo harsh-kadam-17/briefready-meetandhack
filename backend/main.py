@@ -9,8 +9,10 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from llm_service import deterministic_lexicon_scan, extract_with_llm
-from rules import apply_scope_rules, build_draft_brief, deduplicate_questions
+from lexicon import scan_vague_terms
+from llm_service import extract_with_llm
+from risk_scorer import prioritize_client_questions, sort_assumption_ledger
+from rules import apply_scope_rules, build_draft_brief
 from schemas import (
     AnalyzeRequest,
     AnalyzeResponse,
@@ -141,7 +143,7 @@ async def analyze_brief(payload: AnalyzeRequest) -> AnalyzeResponse:
         llm_confirmed = []
         llm_unclear = []
 
-    lexicon_hits = deterministic_lexicon_scan(raw_text)
+    lexicon_hits = scan_vague_terms(raw_text)
     merged_unclear = _merge_unclear_items(lexicon_hits, llm_unclear)
 
     verified_confirmed, verified_unclear, demoted_assumptions = validate_extractions(
@@ -149,12 +151,9 @@ async def analyze_brief(payload: AnalyzeRequest) -> AnalyzeResponse:
         llm_confirmed,
         merged_unclear,
     )
-    missing, ledger = apply_scope_rules(verified_confirmed, demoted_assumptions)
-
-    combined_questions = [entry.question for entry in ledger] + [
-        item.question for item in verified_unclear
-    ]
-    client_questions = deduplicate_questions(combined_questions)
+    missing, raw_ledger = apply_scope_rules(verified_confirmed, demoted_assumptions)
+    ledger = sort_assumption_ledger(raw_ledger)
+    client_questions = prioritize_client_questions(ledger, verified_unclear)
     draft_brief = build_draft_brief(verified_confirmed)
 
     processing_ms = max(0, int((time.perf_counter() - start_time) * 1000))
