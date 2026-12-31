@@ -51,6 +51,7 @@ const COMPARE_ROWS = [
 export function EmptyState({ onQuickDemo }: EmptyStateProps) {
   const [split, setSplit] = useState(50);
   const [dragging, setDragging] = useState(false);
+  const draggingRef = useRef(false);
   const stageRef = useRef<HTMLDivElement>(null);
 
   const updateSplitFromClientX = (clientX: number) => {
@@ -60,18 +61,28 @@ export function EmptyState({ onQuickDemo }: EmptyStateProps) {
     setSplit(Math.max(4, Math.min(96, pct)));
   };
 
-  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+  const handleHandlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
+    draggingRef.current = true;
     setDragging(true);
     updateSplitFromClientX(e.clientX);
   };
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragging) return;
+  const handleHandlePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (!draggingRef.current) return;
+    e.stopPropagation();
     updateSplitFromClientX(e.clientX);
   };
 
-  const handlePointerUp = () => {
+  const handleHandlePointerUp = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (!draggingRef.current) return;
+    e.stopPropagation();
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    draggingRef.current = false;
     setDragging(false);
   };
 
@@ -83,10 +94,10 @@ export function EmptyState({ onQuickDemo }: EmptyStateProps) {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C26D1F] font-semibold mb-1.5">
-            Drag to inspect · Live X-Ray
+            Drag the handle · Live X-Ray
           </p>
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-[#13203A] leading-tight">
-            Swipe across the brief to expose every silent guess
+            Drag the 6-dot handle to expose every silent guess
           </h2>
         </div>
 
@@ -116,24 +127,10 @@ export function EmptyState({ onQuickDemo }: EmptyStateProps) {
         </div>
       </div>
 
-      {/* Interactive Wipe-Reveal Document Stage */}
+      {/* Interactive Wipe-Reveal Document Stage (normal page scroll everywhere except the 6-dot handle) */}
       <div
         ref={stageRef}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
-        className="relative rounded-[2rem] overflow-hidden border border-[#13203A]/15 shadow-[0_24px_60px_-20px_rgba(19,32,58,0.28)] select-none touch-none cursor-ew-resize"
-        role="slider"
-        aria-label="Compare unchecked AI brief and BriefReady X-Ray view"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(split)}
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === 'ArrowLeft') setSplit((s) => Math.max(4, s - 8));
-          if (e.key === 'ArrowRight') setSplit((s) => Math.min(96, s + 8));
-        }}
+        className="relative rounded-[2rem] overflow-hidden border border-[#13203A]/15 shadow-[0_24px_60px_-20px_rgba(19,32,58,0.28)] touch-pan-y"
       >
         {/* BASE LAYER (Right / Underlying): Unchecked AI Brief — looks falsely complete */}
         <div className="bg-[#FFFEFA] p-5 sm:p-8">
@@ -232,7 +229,7 @@ export function EmptyState({ onQuickDemo }: EmptyStateProps) {
           </div>
         </div>
 
-        {/* Luminous Lighthouse-Amber Divider Handle */}
+        {/* Luminous Lighthouse-Amber Divider + Exclusive 6-Dot Drag Handle */}
         <div
           className="absolute inset-y-0 z-10 w-[2px] bg-[#F8D9B0] pointer-events-none"
           style={{
@@ -240,9 +237,33 @@ export function EmptyState({ onQuickDemo }: EmptyStateProps) {
             boxShadow: '0 0 24px 3px rgba(248, 217, 176, 0.75)',
           }}
         >
-          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#13203A] border-2 border-[#F8D9B0] text-[#F8D9B0] shadow-[0_8px_24px_rgba(0,0,0,0.45)] flex items-center justify-center transition-transform duration-150">
-            <GripVertical className="w-4 h-4" />
-          </div>
+          <button
+            type="button"
+            role="slider"
+            aria-label="Drag handle to compare unchecked AI brief and BriefReady X-Ray view"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(split)}
+            onPointerDown={handleHandlePointerDown}
+            onPointerMove={handleHandlePointerMove}
+            onPointerUp={handleHandlePointerUp}
+            onPointerCancel={handleHandlePointerUp}
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                setSplit((s) => Math.max(4, s - 8));
+              }
+              if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                setSplit((s) => Math.min(96, s + 8));
+              }
+            }}
+            className={`pointer-events-auto absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#13203A] border-2 border-[#F8D9B0] text-[#F8D9B0] shadow-[0_8px_24px_rgba(0,0,0,0.45)] flex items-center justify-center touch-none select-none cursor-ew-resize transition-transform duration-150 focus:outline-none focus:ring-4 focus:ring-[#F8D9B0]/45 ${
+              dragging ? 'scale-110 ring-4 ring-[#F8D9B0]/40' : 'hover:scale-105'
+            }`}
+          >
+            <GripVertical className="w-5 h-5" />
+          </button>
         </div>
       </div>
 
