@@ -9,7 +9,6 @@ import { AssumptionLedger } from './components/AssumptionLedger';
 import { DraftBriefPanel } from './components/DraftBriefPanel';
 import { ClientQuestionsPanel } from './components/ClientQuestionsPanel';
 import { Toast, type ToastMessage } from './components/Toast';
-import { PromoPlayer } from './components/PromoPlayer';
 import { SAMPLE_PRESETS } from './data/presets';
 import { analyzeClientRequest, IS_LIVE_API_CONFIGURED } from './lib/api';
 import {
@@ -22,7 +21,6 @@ import {
 import type { AnalysisResult, ClientQuestion, DraftBrief, MissingItem, SamplePreset } from './types/brief';
 
 export default function App() {
-  const [showPromo, setShowPromo] = useState(() => window.location.hash === '#promo');
   const [inputText, setInputText] = useState('');
   const [activePresetId, setActivePresetId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -48,10 +46,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const syncHash = () => setShowPromo(window.location.hash === '#promo');
-    window.addEventListener('hashchange', syncHash);
     return () => {
-      window.removeEventListener('hashchange', syncHash);
       if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
     };
   }, []);
@@ -288,17 +283,6 @@ export default function App() {
     showToast(ok ? 'Copied! Client questions ready to send' : 'Copy failed — please select and copy manually', ok ? 'success' : 'info');
   };
 
-  if (showPromo) {
-    return (
-      <PromoPlayer
-        onBack={() => {
-          window.location.hash = '';
-          setShowPromo(false);
-        }}
-      />
-    );
-  }
-
   return (
     <div className="min-h-screen flex flex-col bg-[#F4F2EE]">
       <HeaderHero
@@ -315,10 +299,6 @@ export default function App() {
         onClear={handleClear}
         onSelectPreset={handleSelectPreset}
         onRunDemoFallback={handleRunDemoFallback}
-        onOpenPromo={() => {
-          window.location.hash = 'promo';
-          setShowPromo(true);
-        }}
         isLoading={isLoading}
         error={error}
         canOfferDemoFallback={canOfferDemoFallback}

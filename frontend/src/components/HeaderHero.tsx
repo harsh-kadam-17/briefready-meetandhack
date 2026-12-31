@@ -21,7 +21,6 @@ interface HeaderHeroProps {
   onClear: () => void;
   onSelectPreset: (preset: SamplePreset) => void;
   onRunDemoFallback?: () => void;
-  onOpenPromo?: () => void;
   isLoading: boolean;
   error: string | null;
   canOfferDemoFallback: boolean;
@@ -52,7 +51,6 @@ export function HeaderHero({
   onClear,
   onSelectPreset,
   onRunDemoFallback,
-  onOpenPromo,
   isLoading,
   error,
   canOfferDemoFallback,
@@ -191,18 +189,8 @@ export function HeaderHero({
             </div>
 
             <div className="flex items-center gap-2">
-              {onOpenPromo && (
-                <button
-                  type="button"
-                  onClick={onOpenPromo}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 px-3 py-1 text-[11px] font-semibold text-white transition-colors"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#F8D9B0]" />
-                  Watch 11s Promo
-                </button>
-              )}
               <span
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#13203A]/55 border border-white/20 px-3 py-1 font-mono text-[11px] text-white/90"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#13203A]/55 border border-white/20 px-3 py-1 font-mono text-[11px] text-white/90"
                 title={
                   IS_LIVE_API_CONFIGURED
                     ? `Connected to ${API_BASE_URL}/analyze`
