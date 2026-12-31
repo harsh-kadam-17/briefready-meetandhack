@@ -36,7 +36,7 @@ export function AssumptionLedger({
   return (
     <section
       aria-label="Assumption Ledger — Excluded from Brief"
-      className="editorial-card rounded-3xl border-2 border-[#E9BE82] overflow-hidden"
+      className="editorial-card anim-stagger-4 rounded-3xl border-2 border-[#E9BE82] overflow-hidden"
     >
       {/* Warm Lighthouse-Amber Header */}
       <div className="px-5 sm:px-6 py-4 bg-gradient-to-r from-[#FBE9CE] via-[#FFF4E3] to-[#FCEEE5] border-b border-[#EBD1AA] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -144,9 +144,9 @@ export function AssumptionLedger({
                           type="button"
                           disabled={isAlreadyChallenged}
                           onClick={() => onChallenge(item.id)}
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-navy px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-red-600 active:scale-[0.97] disabled:opacity-45 disabled:cursor-not-allowed transition-all"
+                          className="group/btn inline-flex items-center gap-1.5 rounded-xl bg-navy px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-red-600 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.96] disabled:opacity-45 disabled:cursor-not-allowed transition-all"
                         >
-                          <Repeat className="w-3.5 h-3.5" />
+                          <Repeat className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:rotate-180" />
                           Challenge
                         </button>
                       </td>

@@ -29,7 +29,7 @@ export function EmptyState({ onQuickDemo }: EmptyStateProps) {
 
       {/* Warm Editorial Bento Preview */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-        <div className="md:col-span-5 editorial-card rounded-3xl border border-[#13203A]/[0.08] p-6 flex flex-col justify-between">
+        <div className="md:col-span-5 editorial-card editorial-card-lift anim-stagger-1 rounded-3xl border border-[#13203A]/[0.08] p-6 flex flex-col justify-between">
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FEF2F2] border border-[#F5C2C2] px-3 py-1 text-[11px] font-semibold text-[#B83232] mb-4">
               Typical AI Brief
@@ -62,7 +62,7 @@ export function EmptyState({ onQuickDemo }: EmptyStateProps) {
           </div>
         </div>
 
-        <div className="md:col-span-7 editorial-card rounded-3xl border border-[#0D7A5F]/20 p-6 flex flex-col justify-between">
+        <div className="md:col-span-7 editorial-card editorial-card-lift anim-stagger-2 rounded-3xl border border-[#0D7A5F]/20 p-6 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-2 mb-5">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFDF5] border border-[#A7E3C9] px-3 py-1 text-[11px] font-semibold text-[#0D7A5F]">
@@ -99,7 +99,7 @@ export function EmptyState({ onQuickDemo }: EmptyStateProps) {
 
           <div className="rounded-2xl bg-gradient-to-r from-[#13203A] via-[#1C2F52] to-[#273B60] text-[#FDF8F2] p-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="w-9 h-9 rounded-xl bg-[#F8D9B0]/15 text-[#F8D9B0] flex items-center justify-center shrink-0">
+              <span className="animate-float-gentle w-9 h-9 rounded-xl bg-[#F8D9B0]/15 text-[#F8D9B0] flex items-center justify-center shrink-0">
                 <ShieldAlert className="w-4 h-4" />
               </span>
               <div>

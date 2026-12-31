@@ -39,7 +39,7 @@ export function TriageColumns({
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
         {/* Confirmed */}
-        <div className="editorial-card flex flex-col rounded-3xl border border-[#0D7A5F]/15 overflow-hidden">
+        <div className="editorial-card editorial-card-lift anim-stagger-1 flex flex-col rounded-3xl border border-[#0D7A5F]/15 overflow-hidden">
           <div className="flex items-center justify-between px-5 py-3.5 bg-gradient-to-r from-[#0D7A5F] to-[#138E6F] text-white">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-[#BCEBD9]" />
@@ -97,7 +97,7 @@ export function TriageColumns({
         </div>
 
         {/* Unclear */}
-        <div className="editorial-card flex flex-col rounded-3xl border border-[#C26D1F]/20 overflow-hidden">
+        <div className="editorial-card editorial-card-lift anim-stagger-2 flex flex-col rounded-3xl border border-[#C26D1F]/20 overflow-hidden">
           <div className="flex items-center justify-between px-5 py-3.5 bg-gradient-to-r from-[#C26D1F] to-[#D9822B] text-white">
             <div className="flex items-center gap-2">
               <HelpCircle className="w-4 h-4 text-[#FDE6C4]" />
@@ -152,7 +152,7 @@ export function TriageColumns({
         </div>
 
         {/* Missing */}
-        <div className="editorial-card flex flex-col rounded-3xl border border-[#B83232]/20 overflow-hidden">
+        <div className="editorial-card editorial-card-lift anim-stagger-3 flex flex-col rounded-3xl border border-[#B83232]/20 overflow-hidden">
           <div className="flex items-center justify-between px-5 py-3.5 bg-gradient-to-r from-[#A62D2D] to-[#C24141] text-white">
             <div className="flex items-center gap-2">
               <OctagonAlert className="w-4 h-4 text-[#FAD4D4]" />
