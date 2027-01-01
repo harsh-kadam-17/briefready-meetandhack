@@ -179,12 +179,12 @@ Tested cold in an incognito browser session:
 
 | Test Case | Input / Action | Expected Behavior | Status |
 | :--- | :--- | :--- | :--- |
-| Empty input | Submit blank textarea | Clean inline validation message; no crash | ✅ Pass |
-| PS example | `"Build a modern website quickly."` | Confirmed: website; Unclear: modern, quickly; 5 Ledger assumptions | ✅ Pass |
-| Noisy / gibberish | `"asdfgh 12345"` | No hallucinated Confirmed facts; missing areas flagged TBC | ✅ Pass |
-| Repeated analyze | Click Analyze twice in a row | Button disabled during load; clean state reset | ✅ Pass |
-| Repeated Challenge | Click **Challenge** multiple times | Moves item to Missing once; zero duplicate questions | ✅ Pass |
-| Copy exports | Brief, Checklist, Questions | Clean formatted text copied with confirmation toast | ✅ Pass |
+| Empty input | Submit blank textarea | Clean inline validation message; no crash | Pass |
+| PS example | `"Build a modern website quickly."` | Confirmed: website; Unclear: modern, quickly; 5 Ledger assumptions | Pass |
+| Noisy / gibberish | `"asdfgh 12345"` | No hallucinated Confirmed facts; missing areas flagged TBC | Pass |
+| Repeated analyze | Click Analyze twice in a row | Button disabled during load; clean state reset | Pass |
+| Repeated Challenge | Click **Challenge** multiple times | Moves item to Missing once; zero duplicate questions | Pass |
+| Copy exports | Brief, Checklist, Questions | Clean formatted text copied with confirmation toast | Pass |
 
 ## Changes from Round 1 Proposal
 
