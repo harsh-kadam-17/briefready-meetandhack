@@ -47,7 +47,7 @@ export function AssumptionLedger({
           </div>
           <div>
             <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9A5518] mb-0.5">
-              Step 2 of 3 · Assumption Ledger
+              Assumption Ledger
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="font-display text-lg font-bold tracking-tight text-navy">
